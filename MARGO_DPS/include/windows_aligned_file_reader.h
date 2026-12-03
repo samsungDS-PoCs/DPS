@@ -1,0 +1,44 @@
+// Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT license.
+
+#pragma once
+#ifdef _WINDOWS
+#ifndef USE_BING_INFRA
+#include <Windows.h>
+#include <fcntl.h>
+#include <malloc.h>
+#include <minwinbase.h>
+
+#include <cstdio>
+#include <mutex>
+#include <thread>
+#include "aligned_file_reader.h"
+#include "tsl/robin_map.h"
+#include "utils.h"
+#include "windows_customizations.h"
+
+class WindowsAlignedFileReader : public AlignedFileReader {
+ private:
+  std::wstring m_filename;
+
+ protected:
+
+ public:
+  DISKANN_DLLEXPORT WindowsAlignedFileReader(){};
+  DISKANN_DLLEXPORT virtual ~WindowsAlignedFileReader(){};
+
+  DISKANN_DLLEXPORT virtual void open(const std::string &fname) override;
+  DISKANN_DLLEXPORT virtual void close() override;
+
+  DISKANN_DLLEXPORT virtual void register_thread() override;
+  DISKANN_DLLEXPORT virtual void deregister_thread() override {
+  }
+  DISKANN_DLLEXPORT virtual void deregister_all_threads() override {
+  }
+  DISKANN_DLLEXPORT virtual IOContext &get_ctx() override;
+
+  DISKANN_DLLEXPORT virtual void read(std::vector<AlignedRead> &read_reqs,
+                                      IOContext &ctx, bool async) override;
+};
+#endif
+#endif

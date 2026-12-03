@@ -1,0 +1,19 @@
+[submodule "DPS/deps/json11"]
+	path = DPS/deps/json11
+	url = https://github.com/dropbox/json11
+[submodule "DPS/deps/spdlog"]
+	path = DPS/deps/spdlog
+	url = https://github.com/gabime/spdlog
+[submodule "DPS/deps/argparse"]
+	path = DPS/deps/argparse
+	url = https://github.com/p-ranav/argparse.git
+[submodule "DPS/deps/spdk"]
+	path = DPS/deps/spdk
+	url = https://github.com/spdk/spdk
+[submodule "DPS/deps/DiskANN"]
+	path = DPS/deps/DiskANN
+	url = https://github.com/microsoft/DiskANN
+	branch = cpp_main
+[submodule "MARGO_DPS/graph_partition"]
+	path = MARGO_DPS/graph_partition
+	url = https://github.com/SonglinLife/SSD_BASED_PLAN.git
